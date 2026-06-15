@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Motion | An Interactive Pose Detector Game Powered by AI</title>
+        <title>Motion | Juego de detección de poses con IA</title>
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,22 +19,36 @@
     <body class="container" onload="init()">
         <main class="content-wrapper">
             <section class="window-wrapper">
-                <h1 class="logo game-font">Motion</h1>
-                <h2 class="score game-font">Score <span class="score-digit">0</span></h2>
+                <h1 class="logo game-font">Mueve las bolas!</h1>
+                <h2 class="score game-font">Puntos <span class="score-digit">0</span></h2>
                 <h2 class="action game-font"></h2>
+                <p class="feedback game-font"></p>
+                <p id="global-timer" class="global-timer game-font"></p>
                 <div class="top-grid">
                     <div class="circle circlet-top redColor glowingAnimation"></div>
                 </div>
                 <div class="middle-grid">
                     <div class="circle circle-left blueColor glowingAnimation"></div>
                     <div class="input-wrapper">
-                        <div class="loading game-font">Loading camera...</div>
+                        <div class="loading game-font">Cargando cámara...</div>
                         <canvas id="canvas"></canvas>
                     </div>
                     <div class="circle circle-right yellowColor glowingAnimation"></div>
                 </div>
                 <div class="bottom-grid">
                     <div class="circle circle-bottom greenColor glowingAnimation"></div>
+                </div>
+                <div class="timer-area">
+                    <div class="timer-bar-wrapper">
+                        <div class="timer-bar" id="timer-bar"></div>
+                    </div>
+                    <span id="timer-countdown" class="timer-countdown"></span>
+                </div>
+                <button id="btn-start" class="btn-start game-font">Empezar reto</button>
+                <button id="btn-stop" class="btn-stop game-font">Parar reto</button>
+                <div id="game-over" class="game-over">
+                    <p id="game-over-message" class="game-over-message"></p>
+                    <button id="btn-restart" class="btn-restart">Jugar de nuevo</button>
                 </div>
             </section>
         </main>

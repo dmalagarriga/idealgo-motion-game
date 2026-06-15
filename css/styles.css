@@ -227,10 +227,126 @@ canvas {
 
 .action {
     position: absolute;
-    right: 10rem;
+    right: 6rem;
     top: 2rem;
     font-size: var(--action-font-size);
     color: var(--font-color);
+}
+
+.feedback {
+    right: 6rem;
+    top: 9.5rem;
+    font-size: var(--feedback-font-size);
+    color: var(--font-color);
+}
+
+.feedback-correct {
+    color: var(--color-green);
+    animation: feedbackPop 0.3s ease-out;
+}
+
+.feedback-wrong {
+    color: var(--color-red);
+    animation: feedbackPop 0.3s ease-out;
+}
+
+@keyframes feedbackPop {
+    0%   { transform: scale(0.7); opacity: 0; }
+    60%  { transform: scale(1.1); }
+    100% { transform: scale(1);   opacity: 1; }
+}
+
+.timer-area {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.timer-bar-wrapper {
+    width: 380px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.timer-bar {
+    height: 100%;
+    width: 100%;
+    border-radius: 10px;
+    transform-origin: left;
+    transform: scaleX(0);
+}
+
+.timer-countdown {
+    font-family: var(--font-family);
+    font-size: 1.8rem;
+    color: var(--font-color);
+    min-width: 1.5ch;
+    text-align: right;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.btn-start {
+    position: absolute;
+    z-index: 10;
+    display: none;
+    bottom: 4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+    color: var(--color-pink);
+    background: rgba(0, 0, 0, 0.6);
+    border: 3px solid var(--color-pink);
+    border-radius: 1rem;
+    padding: 0.8rem 2.5rem;
+    cursor: pointer;
+    text-shadow: 0 0 10px var(--color-pink);
+    box-shadow: 0 0 18px var(--color-pink), inset 0 0 15px rgba(255, 51, 153, 0.15);
+    letter-spacing: 3px;
+    transition: transform 0.1s, box-shadow 0.2s;
+}
+
+.btn-start:hover {
+    transform: translateX(-50%) scale(1.06);
+    box-shadow: 0 0 35px var(--color-pink), inset 0 0 20px rgba(255, 51, 153, 0.25);
+}
+
+.btn-start:active {
+    transform: translateX(-50%) scale(0.96);
+}
+
+.btn-stop {
+    position: absolute;
+    z-index: 10;
+    display: none;
+    bottom: 4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+    color: var(--color-red);
+    background: rgba(0, 0, 0, 0.6);
+    border: 3px solid var(--color-red);
+    border-radius: 1rem;
+    padding: 0.8rem 2.5rem;
+    cursor: pointer;
+    text-shadow: 0 0 10px var(--color-red);
+    box-shadow: 0 0 18px var(--color-red), inset 0 0 15px rgba(255, 51, 0, 0.15);
+    letter-spacing: 3px;
+    transition: transform 0.1s, box-shadow 0.2s;
+}
+
+.btn-stop:hover {
+    transform: translateX(-50%) scale(1.06);
+    box-shadow: 0 0 35px var(--color-red), inset 0 0 20px rgba(255, 51, 0, 0.25);
+}
+
+.btn-stop:active {
+    transform: translateX(-50%) scale(0.96);
 }
 
 .loading {
@@ -270,4 +386,64 @@ canvas {
     100% {
         color: var(--color-pink);
     }
+}
+
+.global-timer {
+    left: 4rem;
+    top: 17rem;
+    font-size: 2.8rem;
+    color: var(--font-color);
+    transition: color 0.3s;
+}
+
+.game-over {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5rem;
+    z-index: 20;
+    border-radius: var(--window-border-radius);
+}
+
+.game-over.visible {
+    display: flex;
+}
+
+.game-over-message {
+    font-family: var(--font-family);
+    font-size: 2.8rem;
+    color: var(--font-color);
+    text-align: center;
+    padding: 0 3rem;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
+    letter-spacing: 2px;
+    line-height: 1.5;
+}
+
+.btn-restart {
+    font-family: var(--font-family);
+    font-size: 2rem;
+    color: var(--color-teal);
+    background: rgba(0, 0, 0, 0.6);
+    border: 3px solid var(--color-teal);
+    border-radius: 1rem;
+    padding: 0.8rem 2.5rem;
+    cursor: pointer;
+    text-shadow: 0 0 10px var(--color-teal);
+    box-shadow: 0 0 18px var(--color-teal), inset 0 0 15px rgba(102, 255, 204, 0.15);
+    letter-spacing: 3px;
+    transition: transform 0.1s, box-shadow 0.2s;
+}
+
+.btn-restart:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 35px var(--color-teal), inset 0 0 20px rgba(102, 255, 204, 0.25);
+}
+
+.btn-restart:active {
+    transform: scale(0.96);
 }
